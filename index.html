@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ball Ninja </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="canvas" aria-label="Ball Ninja Pro canvas"></canvas>
+
+  <section id="startPage" class="screen">
+    <div class="brand-card">
+      <p class="eyebrow">HTML5 Canvas Game</p>
+      <h1>Ball Ninja </h1>
+      <p class="tagline">Slice balls, dodge bombs, chain combos, unlock coins, and master every mode.</p>
+      <button id="playBtn" class="main-btn" aria-label="Start game"><i class="fa-solid fa-play"></i></button>
+      <div class="quick-stats">
+        <span>Best: <b id="bestScoreMenu">0</b></span>
+        <span>Coins: <b id="coinsMenu">0</b></span>
+        <span>XP: <b id="xpMenu">0</b></span>
+      </div>
+      <div class="menu-options">
+        <button id="modesBtn"><i class="fa-solid fa-gamepad"></i> Modes</button>
+        <button id="shopBtn"><i class="fa-solid fa-store"></i> Shop</button>
+        <button id="settingsBtn"><i class="fa-solid fa-gear"></i> Settings</button>
+        <button id="instructionsBtn"><i class="fa-solid fa-book"></i> How</button>
+        <button id="aboutBtn"><i class="fa-solid fa-circle-info"></i> About</button>
+        <button id="dailyBtn"><i class="fa-solid fa-calendar-day"></i> Daily</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="modesPage" class="screen overlay hidden">
+    <div class="modal wide-modal">
+      <h2>Choose Mode</h2>
+      <div id="modeGrid" class="mode-grid"></div>
+      <button class="backBtn">Back to Menu</button>
+    </div>
+  </section>
+
+  <section id="shopPage" class="screen overlay hidden">
+    <div class="modal wide-modal">
+      <h2>Blade Shop</h2>
+      <p>Buy trail styles with coins earned after every match.</p>
+      <div id="shopGrid" class="shop-grid"></div>
+      <button class="backBtn">Back to Menu</button>
+    </div>
+  </section>
+
+  <section id="dailyPage" class="screen overlay hidden">
+    <div class="modal">
+      <h2>Daily Challenge</h2>
+      <p id="dailyText">Slice 100 points in Arcade Mode.</p>
+      <p class="best-line">Reward: 75 coins</p>
+      <button id="dailyPlayBtn" class="wide-btn">Play Daily</button>
+      <button class="backBtn">Back to Menu</button>
+    </div>
+  </section>
+
+  <section id="settingsPage" class="screen overlay hidden">
+    <div class="modal">
+      <h2>Settings</h2>
+      <div class="control-group">
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="normal" selected>Normal</option>
+          <option value="ninja">Ninja</option>
+        </select>
+      </div>
+      <div class="control-group row-control">
+        <label for="soundToggle">Sound FX</label>
+        <input id="soundToggle" type="checkbox" checked />
+      </div>
+      <button id="resetBest" class="danger-btn">Reset Save Data</button>
+      <button class="backBtn">Back to Menu</button>
+    </div>
+  </section>
+
+  <section id="instructionsPage" class="screen overlay hidden">
+    <div class="modal">
+      <h2>How to Play</h2>
+      <p><strong>Desktop:</strong> Move the cursor across balls to slice. Press P to pause.</p>
+      <p><strong>Mobile:</strong> Swipe anywhere on the screen.</p>
+      <p>Slice colored balls, avoid red bombs, collect shields and bonus stars. Combos multiply your score.</p>
+      <button class="backBtn">Back to Menu</button>
+    </div>
+  </section>
+
+  <section id="aboutPage" class="screen overlay hidden">
+    <div class="modal">
+      <h2>About</h2>
+      <p>Ball Ninja Pro is a responsive vanilla JavaScript canvas game with multiple modes, combo scoring, power-ups, particles, shop progress, XP, and localStorage saves.</p>
+      <button class="backBtn">Back to Menu</button>
+    </div>
+  </section>
+
+  <section id="inGameUI" class="hidden">
+    <div class="ui-top">
+      <div class="pill">Mode: <span id="modeName">Classic</span></div>
+      <div class="pill">Score: <span id="score">0</span></div>
+      <div class="pill"><i class="fa-solid fa-clock"></i> <span id="time">02:00</span></div>
+      <button id="pauseBtn" class="small-btn" aria-label="Pause game"><i class="fa-solid fa-pause"></i></button>
+    </div>
+    <div class="ui-bottom">
+      <div class="pill danger">Strikes: <span id="strikeScore">0</span>/<span id="strikeLimit">3</span></div>
+      <div class="pill combo">Combo: x<span id="comboText">1</span></div>
+      <div class="pill power">Shield: <span id="shieldTime">0</span>s</div>
+    </div>
+    <div id="toast" class="hidden"></div>
+    <div id="alertTimer" class="hidden">3</div>
+  </section>
+
+  <section id="pausePage" class="screen overlay hidden">
+    <div class="modal">
+      <h2>Paused</h2>
+      <button id="resumeBtn" class="wide-btn">Resume</button>
+      <button id="quitBtn" class="backBtn">Quit to Menu</button>
+    </div>
+  </section>
+
+  <section id="gameEndContainer" class="screen hidden">
+    <div class="brand-card">
+      <h1>Game Over</h1>
+      <p id="finalScoreText">Final Score: 0</p>
+      <p id="rewardText" class="best-line">Coins +0 | XP +0</p>
+      <p id="newBestText" class="best-line hidden">New Best Score!</p>
+      <button id="retryBtn" class="wide-btn">Retry Mode</button>
+      <button id="returnHome" class="backBtn">Main Menu</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
